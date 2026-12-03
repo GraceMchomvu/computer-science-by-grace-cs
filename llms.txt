@@ -12,6 +12,7 @@ The site is not affiliated with Cambridge. Past-paper questions are © Cambridge
 - [IGCSE Computer Science 0478](https://csbygrace.com/igcse-0478.html): Year 10 and Year 11 notes, worksheets, Boolean logic, algorithms and flowcharts, programming, tests and mark schemes
 - [AS Level Computer Science 9618](https://csbygrace.com/as-9618.html): Year 12 notes, worksheets, quizzes and mark schemes covering AS topics 1–12
 - [A Level Computer Science 9618](https://csbygrace.com/a-level-9618.html): Year 13 notes for topics 13–20, plus a four-week Paper 4 practical programme
+- [9618 Paper 1 topical questions](https://csbygrace.com/paper1.html): free downloadable question packs and mark schemes, one syllabus topic at a time
 - [Premium plans](https://csbygrace.com/premium.html): optional extras — video solutions, marked practice exams, live classes, an exam bootcamp and one-to-one tutoring. Prices are sent on WhatsApp or email, not listed on the site
 
 ## Contact
