@@ -1,0 +1,55 @@
+{
+  "pastPaperIds": [
+    "1c4249a95713",
+    "2e2ece94de4c",
+    "3bcf24afe9a0",
+    "44010bdaa7a1",
+    "474161a42fa5",
+    "5c95e9ade4cc",
+    "702cf2826920",
+    "75cc4697b114",
+    "7aef6d261aae",
+    "7c8872dc9718",
+    "7e287ecedc11",
+    "805cbcf8efbf",
+    "9b24bd7020b1",
+    "a22c554ca17c",
+    "a3b15e663a7f",
+    "a5dd11698e1c",
+    "cdc925d37ba5",
+    "d25fa657a027",
+    "e28b8c1bf9ee",
+    "ec50a2773145",
+    "fa3029ec403c"
+  ],
+  "downloads": [
+    {
+      "key": "dl-Paper4_Week1_Evidence_Starter",
+      "name": "Paper 4 Week 1 Evidence Starter",
+      "file": "materials/Year13/Paper4_Week1_Evidence_Starter.docx"
+    },
+    {
+      "key": "dl-Paper4_Week2_Evidence_Starter",
+      "name": "Paper 4 Week 2 Evidence Starter",
+      "file": "materials/Year13/Paper4_Week2_Evidence_Starter.docx"
+    },
+    {
+      "key": "dl-Paper4_Week3_Evidence_Starter",
+      "name": "Paper 4 Week 3 Evidence Starter",
+      "file": "materials/Year13/Paper4_Week3_Evidence_Starter.docx"
+    },
+    {
+      "key": "dl-Paper4_Week4_Evidence_Starter",
+      "name": "Paper 4 Week 4 Evidence Starter",
+      "file": "materials/Year13/Paper4_Week4_Evidence_Starter.docx"
+    },
+    {
+      "key": "dl-Paper4_Full_Practice_Paper_Evidence_Starter",
+      "name": "Paper 4 Full Practice Paper Evidence Starter",
+      "file": "materials/Year13/Paper4_Full_Practice_Paper_Evidence_Starter.docx"
+    }
+  ],
+  "docAliases": {
+    "dfe75ce5d568": "f7b82d40fbd4"
+  }
+}

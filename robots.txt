@@ -2,34 +2,50 @@
 User-agent: *
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /assets/reader/p/
+Disallow: /admin/
+Disallow: /computer-science-by-grace-cs/admin/
 
 Sitemap: https://gracemchomvu.github.io/computer-science-by-grace-cs/sitemap.xml
 
