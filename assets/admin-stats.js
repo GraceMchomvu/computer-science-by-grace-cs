@@ -12,7 +12,9 @@
   var HIDE_KEY = "gcs-stats-hide-tests";
   var CACHE_KEY = "gcs-stats-cache-" + NS;
   var MODE_KEY = "gcs-stats-chart-mode";
-  var HASH = String(window.GCS_ADMIN_HASH || "").trim().toLowerCase();
+  function expectedHash() {
+    return String(window.GCS_ADMIN_HASH || "").trim().toLowerCase();
+  }
   var BATCH = 15;
   var BATCH_WAIT = 11000;
   var TEST_DAY = "2026-11-21";
@@ -719,24 +721,27 @@
 
   async function onSubmit(ev) {
     ev.preventDefault();
-    var input = $("pass");
+    var user = $("user");
+    var pass = $("pass");
     var err = $("gateError");
     err.textContent = "";
     if (!window.crypto || !crypto.subtle) {
-      err.textContent = "This browser can't check the passphrase. Open the page over HTTPS.";
+      err.textContent = "This browser can't check the sign-in. Open the page over HTTPS.";
       return;
     }
-    var entered = input.value;
-    input.value = "";
+    var username = user.value;
+    var password = pass.value;
+    pass.value = "";
     try {
-      var digest = await sha256Hex(entered);
-      if (!sameHex(digest, HASH)) {
-        err.textContent = "That passphrase doesn't match.";
-        input.focus();
+      var digest = await sha256Hex(username + ":" + password);
+      var expected = expectedHash();
+      if (!/^[a-f0-9]{64}$/.test(expected) || !sameHex(digest, expected)) {
+        err.textContent = "Incorrect username or password";
+        pass.focus();
         return;
       }
     } catch (e) {
-      err.textContent = "The passphrase could not be checked in this browser.";
+      err.textContent = "Incorrect username or password";
       return;
     }
     unlock();
@@ -747,18 +752,9 @@
   var authed = false;
   try { authed = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (e) {}
 
-  if (!/^[a-f0-9]{64}$/.test(HASH)) {
-    $("gateSetup").hidden = false;
-    $("gateForm").hidden = true;
-    document.documentElement.setAttribute("data-gate", "setup");
-    return;
-  }
-
-  $("gateSetup").hidden = true;
-  $("gateForm").hidden = false;
   document.documentElement.setAttribute("data-gate", authed ? "open" : "locked");
   $("gateForm").addEventListener("submit", onSubmit);
 
   if (authed) showDash();
-  else $("pass").focus();
+  else $("user").focus();
 })();

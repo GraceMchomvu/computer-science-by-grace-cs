@@ -3,7 +3,7 @@
    Serves the site, records visits against a throwaway Abacus namespace,
    and opens the admin page. Does not write the live gracecs-site counters.
 */
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawn } from "node:child_process";
@@ -22,8 +22,9 @@ const { chromium } = loadPlaywright();
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PREFIX = "/computer-science-by-grace-cs";
-const PASS = "correct horse battery staple";
-const HASH = createHash("sha256").update(PASS, "utf8").digest("hex");
+const USER = "stats-check";
+const PASS = randomBytes(18).toString("hex");
+const HASH = createHash("sha256").update(USER + ":" + PASS, "utf8").digest("hex");
 const NS = "gracecs-t" + Date.now().toString(36);
 const shots = "/opt/cursor/artifacts";
 mkdirSync(shots, { recursive: true });
@@ -34,8 +35,8 @@ function assert(cond, msg) {
 
 function shaFile() {
   const src = readFileSync(join(root, "assets", "admin-config.js"), "utf8");
-  assert(!src.includes(PASS), "admin-config.js must not contain a passphrase");
-  assert(/window\.GCS_ADMIN_HASH\s*=\s*""/.test(src), "committed hash should stay empty until Grace sets one");
+  assert(!src.includes(PASS) && !src.includes(USER), "admin-config.js must not contain a username or password");
+  assert(/window\.GCS_ADMIN_HASH\s*=\s*"[a-f0-9]{64}"/.test(src), "hash must be a SHA-256 hex digest");
 }
 
 function runPassphrase(lines) {
@@ -54,16 +55,16 @@ async function checkPassphraseScript() {
   const file = join(root, "assets", "admin-config.js");
   const orig = readFileSync(file, "utf8");
   try {
-    const mismatch = await runPassphrase("abcdefghijk\ndifferent-one\n");
-    assert(mismatch.code === 1, "mismatched passphrase should fail");
+    const mismatch = await runPassphrase(USER + "\nabcdefghijk\ndifferent-one\n");
+    assert(mismatch.code === 1, "mismatched password should fail");
     assert(readFileSync(file, "utf8") === orig, "failed run must not change the hash file");
-    const short = await runPassphrase("short\nshort\n");
-    assert(short.code === 1, "short passphrase should fail");
-    const ok = await runPassphrase(PASS + "\n" + PASS + "\n");
-    assert(ok.code === 0, "passphrase script failed: " + ok.err);
+    const short = await runPassphrase(USER + "\nshort\nshort\n");
+    assert(short.code === 1, "short password should fail");
+    const ok = await runPassphrase(USER + "\n" + PASS + "\n" + PASS + "\n");
+    assert(ok.code === 0, "sign-in script failed: " + ok.err);
     const next = readFileSync(file, "utf8");
     assert(next.includes(HASH), "hash was not written");
-    assert(!next.includes(PASS), "passphrase leaked into admin-config.js");
+    assert(!next.includes(PASS) && !next.includes(USER), "username or password leaked into admin-config.js");
   } finally {
     writeFileSync(file, orig);
   }
@@ -182,7 +183,7 @@ async function main() {
 
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-    await context.route("**/assets/admin-config.js", (route) => {
+    await context.route(/admin-config\.js/, (route) => {
       route.fulfill({
         status: 200,
         contentType: "text/javascript",
@@ -282,13 +283,16 @@ async function main() {
     assert(hits.length === adminHitsBefore, "admin page must not record a visit");
     await page.waitForSelector("[data-gate=locked]");
     await page.screenshot({ path: join(shots, "admin-login.png"), fullPage: true });
-    await page.fill("#pass", "not-the-passphrase");
+    await page.fill("#user", "nope");
+    await page.fill("#pass", "not-the-password");
     await page.click("#gateForm button[type=submit]");
     await page.waitForSelector("#gateError");
     const gateError = await page.textContent("#gateError");
-    assert(/doesn't match/.test(gateError), "wrong passphrase message: " + gateError);
+    assert(gateError === "Incorrect username or password", "wrong sign-in message: " + gateError);
     assert(await page.getAttribute("html", "data-gate") === "locked", "still locked");
+    assert(!(await page.locator("body").innerText()).includes("No passphrase is set yet"), "setup instructions must stay off the page");
 
+    await page.fill("#user", USER);
     await page.fill("#pass", PASS);
     await page.click("#gateForm button[type=submit]");
     await page.waitForSelector("#dash:not([hidden])");
@@ -330,7 +334,7 @@ async function main() {
     await context.close();
 
     const shot = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
-    await shot.route("**/assets/admin-config.js", (route) => {
+    await shot.route(/admin-config\.js/, (route) => {
       route.fulfill({
         status: 200,
         contentType: "text/javascript",
@@ -344,6 +348,7 @@ async function main() {
       if (res.status() >= 400) liveErrors.push(res.status() + " " + res.url());
     });
     await live.goto(base + "/admin/stats.html?counters=live", { waitUntil: "domcontentloaded" });
+    await live.fill("#user", USER);
     await live.fill("#pass", PASS);
     await live.click("#gateForm button[type=submit]");
     await live.waitForFunction(() => document.documentElement.getAttribute("data-ready") === "1", null, { timeout: 180000 });
@@ -362,11 +367,13 @@ async function main() {
     const setup = await browser.newContext({ viewport: { width: 1100, height: 900 } });
     const setupPage = await setup.newPage();
     await setupPage.goto(base + "/admin/stats.html", { waitUntil: "domcontentloaded" });
-    await setupPage.waitForSelector("[data-gate=setup]");
-    const setupText = await setupPage.textContent("#gateSetup");
-    assert(/set-admin-passphrase/.test(setupText), "setup instructions");
-    assert(await setupPage.locator("#gateForm").getAttribute("hidden") !== null, "form hidden until a passphrase exists");
-    await setupPage.screenshot({ path: join(shots, "admin-setup.png"), fullPage: true });
+    await setupPage.waitForSelector("#user");
+    await setupPage.waitForSelector("#pass");
+    await setupPage.waitForSelector("#gateForm button[type=submit]");
+    const bodyText = await setupPage.locator("body").innerText();
+    assert(!bodyText.includes("No passphrase is set yet"), "setup instructions must stay off the page");
+    assert((await setupPage.locator("#gateForm button[type=submit]").innerText()).includes("Sign in"), "sign-in button");
+    await setupPage.screenshot({ path: join(shots, "admin-login.png"), fullPage: true });
     await setup.close();
     console.log("all checks passed");
   } finally {

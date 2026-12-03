@@ -37,23 +37,16 @@
     <section id="gate" class="admin-card admin-gate">
       <p class="admin-kicker">Private</p>
       <h1>Visitor stats</h1>
-      <div id="gateSetup">
-        <p class="lead">No passphrase is set yet, so this page stays locked.</p>
-        <ol class="admin-steps">
-          <li>On your computer, open the site folder in a terminal.</li>
-          <li>Run <code>node scripts/set-admin-passphrase.mjs</code> and choose a passphrase of at least 10 characters. It is not saved as text.</li>
-          <li>Commit <code>assets/admin-config.js</code> and push it to GitHub.</li>
-          <li>Come back to this page and sign in.</li>
-        </ol>
-        <p class="admin-note">To change it later, run the same command again, then commit and push. This check happens in the browser. It is not a real lock.</p>
-      </div>
-      <form id="gateForm" hidden>
+      <form id="gateForm">
         <p class="lead">This check happens in your browser. It is not real security: the page is still a public file, and the stored hash can be read. It only stops someone who happens upon the address.</p>
-        <label class="admin-field" for="pass">Passphrase
-          <input id="pass" name="pass" type="password" autocomplete="current-password" required>
+        <label class="admin-field" for="user">Username
+          <input id="user" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+        </label>
+        <label class="admin-field" for="pass">Password
+          <input id="pass" name="password" type="password" autocomplete="current-password" required>
         </label>
         <div class="admin-actions">
-          <button class="btn btn-cta" type="submit">Unlock</button>
+          <button class="btn btn-cta" type="submit">Sign in</button>
         </div>
         <p class="admin-error" id="gateError" role="alert"></p>
       </form>
@@ -166,13 +159,13 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-bottom">
-      <p>Computer Science By Grace.CS — private visitor stats. The passphrase check is in the browser and is not real security.</p>
+      <p>Computer Science By Grace.CS — private visitor stats. The sign-in check is in the browser and is not real security.</p>
     </div>
   </div>
 </footer>
+<script src="../assets/admin-config.js?v=1002973860799ab7"></script>
+<script src="../assets/stats-namespace.js?v=1002973860799ab7"></script>
+<script src="../assets/admin-stats.js?v=1002973860799ab7"></script>
 <script src="../assets/theme.js" defer></script>
-<script src="../assets/admin-config.js"></script>
-<script src="../assets/stats-namespace.js"></script>
-<script src="../assets/admin-stats.js" defer></script>
 </body>
 </html>

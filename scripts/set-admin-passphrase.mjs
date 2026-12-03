@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-/* Set or change the visitor-stats passphrase for Computer Science By Grace.CS.
+/* Set or change the visitor-stats sign-in for Computer Science By Grace.CS.
 
    Usage (from the site folder):
      node scripts/set-admin-passphrase.mjs
 
-   The passphrase is read from the terminal and is not saved, printed, or
-   committed. Only its SHA-256 hash is written to assets/admin-config.js.
-   Commit that file and push so GitHub Pages picks it up.
+   The username and password are read from the terminal and are not saved,
+   printed, or committed. Only the SHA-256 of username + ":" + password
+   (UTF-8) is written to assets/admin-config.js.
+   Commit that file and push so GitHub Pages picks it up. The stats page
+   loads this file with a ?v= query, so change that query when the hash
+   changes or a cached copy can keep the previous sign-in.
 
-   Run the same command again to change the passphrase. Already-open admin
+   Run the same command again to change the sign-in. Already-open admin
    tabs stay unlocked until they are closed.
 
    A client-side hash is not real security. It only stops a casual visitor
@@ -73,7 +76,7 @@ function ask(prompt, hidden) {
         buf.pop();
         return;
       }
-      if (ch < " " ) return;
+      if (ch < " ") return;
       buf.push(ch);
     };
     stdin.on("data", onData);
@@ -84,25 +87,31 @@ function sha256(text) {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
+let username;
 let pass;
 let again;
 try {
-  pass = await ask("New admin passphrase (at least " + MIN + " characters): ", true);
-  again = await ask("Repeat passphrase: ", true);
+  username = await ask("Username: ", false);
+  pass = await ask("Password (at least " + MIN + " characters): ", true);
+  again = await ask("Repeat password: ", true);
 } catch (e) {
   process.exit(1);
 }
 
 if (pass !== again) {
-  stderr.write("The two entries did not match. Nothing was changed.\n");
+  stderr.write("The two passwords did not match. Nothing was changed.\n");
   process.exit(1);
 }
-if (pass.trim().length < MIN) {
-  stderr.write("Use at least " + MIN + " characters. Nothing was changed.\n");
+if (!username) {
+  stderr.write("The username was empty. Nothing was changed.\n");
+  process.exit(1);
+}
+if (pass.length < MIN) {
+  stderr.write("Use a password of at least " + MIN + " characters. Nothing was changed.\n");
   process.exit(1);
 }
 
-const hash = sha256(pass);
+const hash = sha256(username + ":" + pass);
 let src;
 try {
   src = readFileSync(file, "utf8");
@@ -115,11 +124,12 @@ if (!/window\.GCS_ADMIN_HASH\s*=\s*"[a-fA-F0-9]*"/.test(src)) {
   process.exit(1);
 }
 const hashLine = 'window.GCS_ADMIN_HASH = "' + hash + '"';
-if (hashLine.includes(pass)) {
-  stderr.write("Refusing to write the passphrase into the file.\n");
+if (hashLine.includes(username) || hashLine.includes(pass)) {
+  stderr.write("Refusing to write the username or password into the file.\n");
   process.exit(1);
 }
 src = src.replace(/window\.GCS_ADMIN_HASH\s*=\s*"[a-fA-F0-9]*"/, hashLine);
 writeFileSync(file, src);
 stderr.write("Updated the hash in assets/admin-config.js.\n");
-stderr.write("Next: git add assets/admin-config.js, commit, and push. The passphrase was not saved.\n");
+stderr.write("Next: git add assets/admin-config.js, commit, and push. The username and password were not saved.\n");
+stderr.write("Also change the ?v= query on the admin-config.js script in admin/stats.html so browsers do not keep the previous file.\n");
