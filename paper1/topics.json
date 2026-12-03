@@ -6,13 +6,15 @@
       "id": "hardware",
       "title": "Hardware",
       "topicNumber": "3",
+      "page": "as-9618",
+      "section": "s-003",
       "syllabus": [
         "3.1 Computers and their components",
         "3.2 Logic gates and logic circuits"
       ],
       "description": "Questions on computers, their components, logic gates and logic circuits, taken from Paper 1 between June 2022 and June 2026.",
-      "questions": "materials/paper1/9618-Hardware-Questions.pdf",
-      "markScheme": "materials/paper1/9618-Hardware-Mark-Schemes.pdf",
+      "questionsDoc": "3f0845c9aeb6",
+      "markSchemeDoc": "db90e1eb03f1",
       "questionCount": 58,
       "marks": 292,
       "years": "June 2022 to June 2026"
