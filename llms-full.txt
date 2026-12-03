@@ -26,9 +26,7 @@ For Year 13, A Level topics 13–20 (data representation, communication and inte
 
 ## 9618 Paper 1 topical questions
 
-Page: https://csbygrace.com/paper1.html
-
-Free downloadable question packs and matching mark schemes for Cambridge 9618 Paper 1, grouped by syllabus topic. New packs are added in `paper1/topics.json`. These PDFs are downloads, not the on-site reader. Mark schemes on this page are free.
+These packs are not a separate page. Each one is listed beside its syllabus topic on https://csbygrace.com/as-9618.html or https://csbygrace.com/a-level-9618.html. The Hardware pack is beside Topic 3 on the AS page. Questions and the mark scheme open in the on-site reader and cannot be downloaded. New packs are added in `paper1/topics.json`.
 
 ## Premium plans
 

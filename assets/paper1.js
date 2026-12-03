@@ -1,10 +1,10 @@
-/* Renders the 9618 Paper 1 topical packs from paper1/topics.json. */
+/* Inserts 9618 Paper 1 topical packs beside the matching topic.
+   Reads paper1/topics.json. Links only to the protected reader. */
 (function () {
   "use strict";
 
-  var list = document.getElementById("paper1-list");
-  var summary = document.getElementById("paper1-summary");
-  if (!list) return;
+  var page = (location.pathname || "").split("/").pop().replace(/\.html$/, "");
+  if (!page) return;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -12,55 +12,62 @@
     });
   }
 
-  function fileName(path) {
-    return String(path || "").split("/").pop() || "file.pdf";
+  function docId(value) {
+    return String(value || "").replace(/[^a-f0-9]/gi, "").slice(0, 12).toLowerCase();
   }
 
-  function render(data) {
-    var topics = (data && data.topics) || [];
-    if (!topics.length) {
-      list.innerHTML = '<p class="empty">No topic packs yet.</p>';
-      if (summary) summary.textContent = "No topic packs yet.";
-      return;
+  function card(topic) {
+    var questions = docId(topic.questionsDoc);
+    var scheme = docId(topic.markSchemeDoc);
+    if (!questions && !scheme) return "";
+    var bits = (topic.syllabus || []).concat([
+      topic.questionCount ? topic.questionCount + " questions" : "",
+      topic.marks ? topic.marks + " marks" : "",
+      topic.years || ""
+    ]).filter(Boolean);
+    var search = [
+      "topical past paper questions",
+      "mark scheme",
+      "paper 1",
+      topic.title,
+      topic.topicNumber,
+      (topic.syllabus || []).join(" "),
+      topic.years
+    ].join(" ").toLowerCase();
+    var actions = "";
+    if (questions) {
+      actions += '<a class="btn btn-sm btn-view" href="reader.html?doc=' + questions + '">Topical past paper questions<span class="sr-only">: ' + esc(topic.title) + "</span></a>";
     }
-    var questions = 0;
-    var marks = 0;
-    topics.forEach(function (t) {
-      questions += Number(t.questionCount) || 0;
-      marks += Number(t.marks) || 0;
-    });
-    if (summary) {
-      summary.textContent = topics.length + (topics.length === 1 ? " topic pack" : " topic packs")
-        + " · " + questions + " questions · " + marks + " marks";
+    if (scheme) {
+      actions += '<a class="btn btn-sm btn-ms" href="reader.html?doc=' + scheme + '">Mark scheme<span class="sr-only">: ' + esc(topic.title) + "</span></a>";
     }
-    list.innerHTML = topics.map(function (t) {
-      var points = (t.syllabus || []).map(function (s) {
-        return "<li>" + esc(s) + "</li>";
-      }).join("");
-      var qCount = Number(t.questionCount) || 0;
-      var markCount = Number(t.marks) || 0;
-      return ''
-        + '<article class="paper1-card" id="' + esc(t.id || "") + '">'
-        + '<div class="paper1-kicker"><span class="pill" style="--acc:var(--amber)">Topic ' + esc(t.topicNumber) + '</span>'
-        + '<span class="pill" style="--acc:var(--peri)">Free mark scheme</span></div>'
-        + "<h2>" + esc(t.title) + "</h2>"
-        + '<p class="paper1-desc">' + esc(t.description) + "</p>"
-        + (points ? '<ul class="paper1-syllabus">' + points + "</ul>" : "")
-        + '<p class="paper1-facts"><span>' + esc(qCount) + " questions</span><span>" + esc(markCount) + " marks</span><span>" + esc(t.years) + "</span></p>"
-        + '<div class="paper1-actions">'
-        + '<a class="btn btn-view" href="' + esc(t.questions) + '" download="' + esc(fileName(t.questions)) + '">Download questions</a>'
-        + '<a class="btn btn-ms" href="' + esc(t.markScheme) + '" download="' + esc(fileName(t.markScheme)) + '">Download mark scheme</a>'
-        + "</div></article>";
-    }).join("");
+    return ''
+      + '<li class="card paper1-pack" id="pack-' + esc(topic.id || questions) + '" data-types="pastpaper" data-search="' + esc(search) + '">'
+      + '<div class="card-top"><span class="badge b-pastpaper">Past-paper practice</span><span class="badge b-ms">Free mark scheme</span></div>'
+      + "<h3>" + esc(topic.title) + "</h3>"
+      + '<p class="meta">' + esc(bits.join(" · ")) + "</p>"
+      + '<div class="card-foot"><span class="size">' + esc(topic.questionCount || "") + " questions · " + esc(topic.marks || "") + " marks</span>"
+      + '<span class="card-actions">' + actions + "</span></div></li>";
   }
 
   fetch("paper1/topics.json", { cache: "no-cache" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("load");
-      return r.json();
+    .then(function (r) { if (!r.ok) throw new Error("load"); return r.json(); })
+    .then(function (data) {
+      (data.topics || []).forEach(function (topic) {
+        if ((topic.page || "") !== page) return;
+        var section = document.getElementById(topic.section || "");
+        if (!section) return;
+        var list = section.querySelector("ul.cards");
+        if (!list) {
+          list = document.createElement("ul");
+          list.className = "cards";
+          section.appendChild(list);
+        }
+        var html = card(topic);
+        if (!html) return;
+        list.insertAdjacentHTML("afterbegin", html);
+      });
+      document.dispatchEvent(new CustomEvent("cs:packs"));
     })
-    .then(render)
-    .catch(function () {
-      list.innerHTML = '<p class="empty">The topic list could not be loaded. Refresh the page.</p>';
-    });
+    .catch(function () {});
 })();

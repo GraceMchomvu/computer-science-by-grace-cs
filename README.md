@@ -11,7 +11,7 @@ Free revision materials for **Cambridge IGCSE Computer Science 0478** and **Camb
 - `igcse-0478.html` – IGCSE 0478 (Year 10 & 11)
 - `as-9618.html` – AS Level 9618 (Year 12)
 - `a-level-9618.html` – A Level 9618 (Year 13), including the Paper 4 practical programme
-- `paper1.html` – 9618 Paper 1 topical past-paper question packs (questions and mark schemes are free downloads)
+- `paper1/topics.json` – 9618 Paper 1 topical packs, shown beside the matching topic on the AS or A Level page and opened in the reader
 - `reader.html` – on-site reader for notes, slides and original worksheets
 - `premium.html` – Premium plans (prices are sent on WhatsApp or by email, not listed on the site)
 - `materials/` – downloadable PDFs and Word files (past papers, mark schemes and starter files)
@@ -21,7 +21,7 @@ Free revision materials for **Cambridge IGCSE Computer Science 0478** and **Camb
 
 Plain HTML, CSS and JavaScript with no build step, so it runs straight from GitHub Pages (`.nojekyll` is included).
 
-Notes, slides, homework and original worksheets open in the on-site reader (`Read online`). They are shown as watermarked page images, without a download or print button. Cambridge past-paper practice, mark schemes and Paper 4 starter files remain downloadable PDFs or Word files.
+Notes, slides, homework and original worksheets open in the on-site reader (`Read online`). They are shown as watermarked page images, without a download or print button. 9618 Paper 1 topical packs open in that same reader, beside the topic on the AS or A Level page. Other past-paper practice and Paper 4 starter files remain downloadable where the page still offers a download.
 
 Premium plans (Basic, Pro, Exam Bootcamp and one-to-one tutoring) are listed on `premium.html` without prices. Students request pricing on WhatsApp or by email.
 
@@ -29,27 +29,50 @@ Past-paper questions are © Cambridge University Press & Assessment (UCLES) and 
 
 ## Adding a 9618 Paper 1 topic pack
 
-The page at `paper1.html` reads `paper1/topics.json`. To add the next topic:
+Packs are not a separate page and they are not downloads. `paper1/topics.json` places each pack beside its topic on `as-9618.html` or `a-level-9618.html`. Questions and the mark scheme open in the protected reader (`reader.html`), the same way notes do.
 
-1. Save the question PDF and the mark-scheme PDF in `materials/paper1/`. Use clear file names, for example `9618-Communication-Questions.pdf` and `9618-Communication-Mark-Schemes.pdf`.
-2. Add one object to the `topics` array in `paper1/topics.json`. The page lists topics in that order.
+1. On your computer, turn each PDF into reader pages. Do not commit the PDFs into the site:
+
+   ```
+   python3 scripts/add-reader-pdf.py questions.pdf \
+     --title "Communication — Topical past paper questions" \
+     --topic "2 Communication" \
+     --type "Past-paper practice" \
+     --level as-9618 \
+     --level-label "AS Level 9618"
+
+   python3 scripts/add-reader-pdf.py mark-scheme.pdf \
+     --title "Communication — Mark scheme" \
+     --topic "2 Communication" \
+     --type "Mark scheme" \
+     --level as-9618 \
+     --level-label "AS Level 9618"
+   ```
+
+   Each command prints a document id like `doc 1a2b3c4d5e6f`. For an A Level topic, use `--level a-level-9618` and `--level-label "A Level 9618"`.
+
+2. Add one object to the `topics` array in `paper1/topics.json`. `page` is the file name without `.html`. `section` is the topic’s id on that page (`s-003` is Topic 3 on the AS page).
 
 ```json
 {
   "id": "communication",
   "title": "Communication",
   "topicNumber": "2",
-  "syllabus": ["2.1 Networks", "2.2 Protocols"],
+  "page": "as-9618",
+  "section": "s-002",
+  "syllabus": ["2.1 Types and methods of data transmission"],
   "description": "One or two sentences on what the questions cover and which series they come from.",
-  "questions": "materials/paper1/9618-Communication-Questions.pdf",
-  "markScheme": "materials/paper1/9618-Communication-Mark-Schemes.pdf",
+  "questionsDoc": "the-questions-doc-id",
+  "markSchemeDoc": "the-mark-scheme-doc-id",
   "questionCount": 40,
   "marks": 180,
   "years": "June 2022 to June 2026"
 }
 ```
 
-`id` becomes the link target (`paper1.html#communication`). Both files are normal downloads. Do not put prices, a school name, or a surname in the description. Commit the two PDFs and `paper1/topics.json`, then push.
+3. Commit `assets/reader/catalog.json`, the new files in `assets/reader/p/`, and `paper1/topics.json`, then push. The two buttons, “Topical past paper questions” and “Mark scheme”, appear at the top of that topic. Do not put a PDF path, a price, a school name, or a surname in the entry.
+
+`paper1.html` only redirects to Topic 3 on the AS page, so an old link still lands somewhere useful.
 
 The home page includes a short FAQ (free access, syllabuses, past papers, Premium help, and contact). Structured data describes Computer Science By Grace.CS as an EducationalOrganization, marks each level page as a Course, and publishes the same FAQ as FAQPage schema. An IndexNow key file is published at the site root so search engines can be notified of updates.
 

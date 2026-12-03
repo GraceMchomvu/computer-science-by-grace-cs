@@ -43,4 +43,9 @@
     if (e.key === '/' && document.activeElement !== q && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
   });
   apply();
+  document.addEventListener("cs:packs", function () {
+    cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+    sections = Array.prototype.slice.call(document.querySelectorAll(".topic"));
+    apply();
+  });
 })();
