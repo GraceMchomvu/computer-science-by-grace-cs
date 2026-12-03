@@ -1,6 +1,6 @@
 # Computer Science By Grace.CS
 
-Live site: https://gracemchomvu.github.io/computer-science-by-grace-cs/
+Live site: https://csbygrace.com/
 
 
 Free revision materials for **Cambridge IGCSE Computer Science 0478** and **Cambridge International AS & A Level Computer Science 9618**: notes, slides, worksheets, homework, tests, mark schemes and past-paper practice.

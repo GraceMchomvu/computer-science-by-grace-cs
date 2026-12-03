@@ -97,6 +97,8 @@
   function pageKey() {
     try {
       if (document.querySelector && document.querySelector("main.notfound")) return "page-404";
+      // The custom domain serves the site at /. Strip the old project-site folder
+      // so a hit on either address still uses the same page counter.
       var path = (location.pathname || "/").replace(/\/computer-science-by-grace-cs(?=\/|$)/, "");
       path = path.replace(/\/+$/, "") || "/";
       var name;

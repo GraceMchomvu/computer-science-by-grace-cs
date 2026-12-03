@@ -1,6 +1,6 @@
 /* Shared counter settings for Computer Science By Grace.CS.
-   Live GitHub Pages writes to gracecs-site. Any other host (local preview)
-   writes to gracecs-site-preview so test clicks do not inflate the live totals.
+   csbygrace.com and the GitHub Pages host write to gracecs-site. Any other host
+   (local preview) writes to gracecs-site-preview so test clicks do not inflate the live totals.
    The admin page may read the live counters with ?counters=live. Public pages ignore that. */
 (function (root) {
   "use strict";
@@ -22,7 +22,7 @@
   function config(hostname, search, pathname) {
     var host = hostname || "";
     var path = pathname || "";
-    var live = host === "gracemchomvu.github.io";
+    var live = host === "csbygrace.com" || host === "www.csbygrace.com" || host === "gracemchomvu.github.io";
     var onAdmin = /\/admin(\/|$)/.test(path);
     var previewLive = onAdmin && !live && /(?:^|[?&])counters=live(?:&|$)/.test(search || "");
     return {

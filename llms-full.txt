@@ -8,25 +8,25 @@ Notes, slides, homework, worksheets, revision packs, topic-wise past-paper quest
 
 ## IGCSE Computer Science 0478
 
-Page: https://gracemchomvu.github.io/computer-science-by-grace-cs/igcse-0478.html
+Page: https://csbygrace.com/igcse-0478.html
 
 For Year 10 and Year 11. Covers data representation, data transmission, hardware, automated and emerging technologies, algorithm design and problem-solving, programming and Boolean logic, plus end-of-term revision, tests and mark schemes.
 
 ## AS Level Computer Science 9618
 
-Page: https://gracemchomvu.github.io/computer-science-by-grace-cs/as-9618.html
+Page: https://csbygrace.com/as-9618.html
 
 For Year 12, AS topics 1–12: hardware, processor fundamentals, system software, security, ethics, databases, algorithms, data types, programming and software development, with worksheets, quizzes and mark schemes.
 
 ## A Level Computer Science 9618
 
-Page: https://gracemchomvu.github.io/computer-science-by-grace-cs/a-level-9618.html
+Page: https://csbygrace.com/a-level-9618.html
 
 For Year 13, A Level topics 13–20 (data representation, communication and internet technologies, hardware and virtual machines, system software, security, artificial intelligence, computational thinking and further programming), plus a four-week Paper 4 practical programme with notes, past-paper style exercises, Python evidence starter files and a full practice paper.
 
 ## Premium plans
 
-Page: https://gracemchomvu.github.io/computer-science-by-grace-cs/premium.html
+Page: https://csbygrace.com/premium.html
 
 Optional paid help on top of the free materials. Prices are not published on the site.
 

@@ -47,5 +47,5 @@ Disallow: /assets/reader/p/
 Disallow: /admin/
 Disallow: /computer-science-by-grace-cs/admin/
 
-Sitemap: https://gracemchomvu.github.io/computer-science-by-grace-cs/sitemap.xml
+Sitemap: https://csbygrace.com/sitemap.xml
 

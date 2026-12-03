@@ -77,6 +77,10 @@ function configCases() {
   const live = fn({ location: { hostname: "gracemchomvu.github.io", search: "", pathname: "/computer-science-by-grace-cs/" } }, {});
   assert(live.GCS_STATS.ns === "gracecs-site", "live host namespace");
   assert(live.GCS_STATS.live === true, "live flag");
+  const apex = fn({ location: { hostname: "csbygrace.com", search: "", pathname: "/" } }, {});
+  assert(apex.GCS_STATS.ns === "gracecs-site" && apex.GCS_STATS.live === true, "custom domain namespace");
+  const www = fn({ location: { hostname: "www.csbygrace.com", search: "", pathname: "/" } }, {});
+  assert(www.GCS_STATS.ns === "gracecs-site" && www.GCS_STATS.live === true, "www namespace");
   const local = fn({ location: { hostname: "127.0.0.1", search: "", pathname: PREFIX + "/" } }, {});
   assert(local.GCS_STATS.ns === "gracecs-site-preview", "preview namespace");
   const sneaky = fn({ location: { hostname: "127.0.0.1", search: "?counters=live", pathname: PREFIX + "/index.html" } }, {});

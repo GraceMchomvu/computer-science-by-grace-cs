@@ -622,7 +622,7 @@
     } else if (!cfg.live) {
       note.textContent = "This preview uses a separate counter, so these numbers are not the live site. Open the page on GitHub Pages for the real totals, or add ?counters=live to read them here.";
     } else {
-      note.textContent = "Live counters for gracemchomvu.github.io.";
+      note.textContent = "Live counters for csbygrace.com.";
     }
     var cached = loadCache();
     if (cached && cached.raw) {

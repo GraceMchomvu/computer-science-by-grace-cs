@@ -4,7 +4,7 @@
 (function () {
   var CATALOG_URL = 'assets/reader/catalog.json';
   var PAGE_DIR = 'assets/reader/p/';
-  var ORIGIN = 'https://gracemchomvu.github.io/computer-science-by-grace-cs';
+  var ORIGIN = 'https://csbygrace.com';
 
   /* Old bookmarks for notes that were later merged into a fuller document. */
   var DOC_ALIASES = { dfe75ce5d568: 'f7b82d40fbd4' };
