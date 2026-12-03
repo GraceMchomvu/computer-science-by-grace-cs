@@ -1,0 +1,21 @@
+{
+  "paper": "1",
+  "qualification": "Cambridge International AS & A Level Computer Science 9618",
+  "topics": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "topicNumber": "3",
+      "syllabus": [
+        "3.1 Computers and their components",
+        "3.2 Logic gates and logic circuits"
+      ],
+      "description": "Questions on computers, their components, logic gates and logic circuits, taken from Paper 1 between June 2022 and June 2026.",
+      "questions": "materials/paper1/9618-Hardware-Questions.pdf",
+      "markScheme": "materials/paper1/9618-Hardware-Mark-Schemes.pdf",
+      "questionCount": 58,
+      "marks": 292,
+      "years": "June 2022 to June 2026"
+    }
+  ]
+}

@@ -463,6 +463,30 @@ body.reader-body{
   body.reader-body{display:none!important}
 }
 
+/* ---------- 9618 Paper 1 topical packs ---------- */
+.paper1-intro{max-width:720px}
+.paper1-summary{margin:8px 0 0;font-weight:700;color:var(--muted)}
+.paper1-list{display:grid;gap:16px;margin-top:22px}
+.paper1-card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:22px 22px 20px}
+.paper1-kicker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.paper1-card h2{font-size:clamp(1.4rem,3vw,1.8rem);margin:0 0 8px}
+.paper1-desc{color:var(--muted);margin:0 0 12px;max-width:68ch}
+.paper1-syllabus{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.paper1-syllabus li{font-weight:700;padding-left:14px;border-left:4px solid var(--peri)}
+.paper1-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.paper1-facts span{background:var(--bg-2);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.paper1-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn-ms{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn-ms:hover{background:var(--tang);border-color:var(--tang);color:var(--ink)}
+.paper1-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;background:var(--surface);border:2px solid var(--indigo);border-radius:20px;text-decoration:none;color:var(--text)}
+.paper1-banner strong{display:block;color:var(--heading);font-size:1.05rem}
+.paper1-banner .detail{display:block;color:var(--muted);font-weight:600;font-size:.92rem}
+@media (max-width:640px){
+  .paper1-card{padding:16px}
+  .paper1-actions{flex-direction:column}
+  .paper1-actions .btn{width:100%}
+}
+
 /* ---------- Premium plans ---------- */
 .cta-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;position:relative;z-index:1}
 .btn-light{background:#fff;border-color:#fff;color:var(--indigo)}

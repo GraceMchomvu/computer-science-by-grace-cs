@@ -24,6 +24,12 @@ Page: https://csbygrace.com/a-level-9618.html
 
 For Year 13, A Level topics 13–20 (data representation, communication and internet technologies, hardware and virtual machines, system software, security, artificial intelligence, computational thinking and further programming), plus a four-week Paper 4 practical programme with notes, past-paper style exercises, Python evidence starter files and a full practice paper.
 
+## 9618 Paper 1 topical questions
+
+Page: https://csbygrace.com/paper1.html
+
+Free downloadable question packs and matching mark schemes for Cambridge 9618 Paper 1, grouped by syllabus topic. New packs are added in `paper1/topics.json`. These PDFs are downloads, not the on-site reader. Mark schemes on this page are free.
+
 ## Premium plans
 
 Page: https://csbygrace.com/premium.html

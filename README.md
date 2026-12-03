@@ -11,6 +11,7 @@ Free revision materials for **Cambridge IGCSE Computer Science 0478** and **Camb
 - `igcse-0478.html` – IGCSE 0478 (Year 10 & 11)
 - `as-9618.html` – AS Level 9618 (Year 12)
 - `a-level-9618.html` – A Level 9618 (Year 13), including the Paper 4 practical programme
+- `paper1.html` – 9618 Paper 1 topical past-paper question packs (questions and mark schemes are free downloads)
 - `reader.html` – on-site reader for notes, slides and original worksheets
 - `premium.html` – Premium plans (prices are sent on WhatsApp or by email, not listed on the site)
 - `materials/` – downloadable PDFs and Word files (past papers, mark schemes and starter files)
@@ -25,6 +26,30 @@ Notes, slides, homework and original worksheets open in the on-site reader (`Rea
 Premium plans (Basic, Pro, Exam Bootcamp and one-to-one tutoring) are listed on `premium.html` without prices. Students request pricing on WhatsApp or by email.
 
 Past-paper questions are © Cambridge University Press & Assessment (UCLES) and are included for revision practice only. This site is not affiliated with Cambridge.
+
+## Adding a 9618 Paper 1 topic pack
+
+The page at `paper1.html` reads `paper1/topics.json`. To add the next topic:
+
+1. Save the question PDF and the mark-scheme PDF in `materials/paper1/`. Use clear file names, for example `9618-Communication-Questions.pdf` and `9618-Communication-Mark-Schemes.pdf`.
+2. Add one object to the `topics` array in `paper1/topics.json`. The page lists topics in that order.
+
+```json
+{
+  "id": "communication",
+  "title": "Communication",
+  "topicNumber": "2",
+  "syllabus": ["2.1 Networks", "2.2 Protocols"],
+  "description": "One or two sentences on what the questions cover and which series they come from.",
+  "questions": "materials/paper1/9618-Communication-Questions.pdf",
+  "markScheme": "materials/paper1/9618-Communication-Mark-Schemes.pdf",
+  "questionCount": 40,
+  "marks": 180,
+  "years": "June 2022 to June 2026"
+}
+```
+
+`id` becomes the link target (`paper1.html#communication`). Both files are normal downloads. Do not put prices, a school name, or a surname in the description. Commit the two PDFs and `paper1/topics.json`, then push.
 
 The home page includes a short FAQ (free access, syllabuses, past papers, Premium help, and contact). Structured data describes Computer Science By Grace.CS as an EducationalOrganization, marks each level page as a Course, and publishes the same FAQ as FAQPage schema. An IndexNow key file is published at the site root so search engines can be notified of updates.
 
