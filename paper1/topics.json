@@ -18,6 +18,20 @@
       "questionCount": 58,
       "marks": 292,
       "years": "June 2022 to June 2026"
+    },
+    {
+      "id": "information-representation",
+      "title": "Information representation",
+      "topicNumber": "1",
+      "page": "as-9618",
+      "section": "s-001",
+      "syllabus": ["1.1 Data Representation", "1.2 Multimedia", "1.3 Compression"],
+      "description": "Every Paper 1 information representation question from June 2022 to June 2026, grouped by subtopic and ordered by series, with matching mark schemes. It covers number bases, BCD, two's complement, binary arithmetic and overflow, binary prefixes, character sets, bitmap and vector graphics, sound sampling, and lossy, lossless and RLE compression.",
+      "questionsDoc": "5c2cc5ade505",
+      "markSchemeDoc": "9fc6dac66806",
+      "questionCount": 73,
+      "marks": 338,
+      "years": "June 2022 to June 2026"
     }
   ]
 }
