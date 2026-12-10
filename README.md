@@ -13,8 +13,8 @@ Free revision materials for **Cambridge IGCSE Computer Science 0478** and **Camb
 - `a-level-9618.html` – A Level 9618 (Year 13), including the Paper 4 practical programme
 - `paper1/topics.json` – 9618 Paper 1 topical packs, shown beside the matching topic on the AS or A Level page and opened in the reader
 - `reader.html` – on-site reader for notes, slides and original worksheets
-- `premium.html` – Premium plans (prices are sent on WhatsApp or by email, not listed on the site)
-- `materials/` – downloadable PDFs and Word files (past papers, mark schemes and starter files)
+- `premium.html` – video past-paper walkthroughs and study sessions, live or online. Prices are not listed on the site
+- `materials/` – Paper 4 Word starter files. Questions and mark schemes are not downloads
 - `assets/` – stylesheet, search/filter, motion, theme toggle, and watermarked reader page images
 - `llms.txt` and `llms-full.txt` – short and full site descriptions for AI assistants
 - `robots.txt` and `sitemap.xml` – crawler rules and an XML sitemap with lastmod dates
@@ -23,7 +23,7 @@ Plain HTML, CSS and JavaScript with no build step, so it runs straight from GitH
 
 Notes, slides, homework and original worksheets open in the on-site reader (`Read online`). They are shown as watermarked page images, without a download or print button. 9618 Paper 1 topical packs open in that same reader, beside the topic on the AS or A Level page. Other past-paper practice and Paper 4 starter files remain downloadable where the page still offers a download.
 
-Premium plans (Basic, Pro, Exam Bootcamp and one-to-one tutoring) are listed on `premium.html` without prices. Students request pricing on WhatsApp or by email.
+Premium on `premium.html` is video past-paper walkthroughs and study sessions, live or online. Mark schemes are free in the reader. Prices are not listed. Students ask on WhatsApp or by email.
 
 Past-paper questions are © Cambridge University Press & Assessment (UCLES) and are included for revision practice only. This site is not affiliated with Cambridge.
 
