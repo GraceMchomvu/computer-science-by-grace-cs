@@ -2,7 +2,7 @@
 
 > Free Cambridge Computer Science revision for IGCSE 0478 and AS & A Level 9618. No sign-up.
 
-Computer Science By Grace.CS is a free revision site for Cambridge IGCSE Computer Science (0478) and Cambridge International AS & A Level Computer Science (9618). Students can read notes, slides, worksheets and past-paper practice in an on-site reader. Matching mark schemes for the topic-wise packs are available on request. Word starter files for Paper 4 remain downloadable.
+Computer Science By Grace.CS is a free revision site for Cambridge IGCSE Computer Science (0478) and Cambridge International AS & A Level Computer Science (9618). Students can read notes, slides, worksheets and past-paper practice in an on-site reader. Mark schemes we have open in the on-site reader. Word starter files for Paper 4 remain downloadable.
 
 The site is not affiliated with Cambridge. Past-paper questions are © Cambridge University Press & Assessment (UCLES) and are included for revision practice only.
 
@@ -12,7 +12,7 @@ The site is not affiliated with Cambridge. Past-paper questions are © Cambridge
 - [IGCSE Computer Science 0478](https://csbygrace.com/igcse-0478.html): Year 10 and Year 11 notes, worksheets, Boolean logic, algorithms and flowcharts, programming, tests and mark schemes
 - [AS Level Computer Science 9618](https://csbygrace.com/as-9618.html): Year 12 notes, worksheets and quizzes for AS topics 1–12. Paper 1 topical question packs sit beside the matching topic; the questions and the mark scheme open in the on-site reader and are not downloads.
 - [A Level Computer Science 9618](https://csbygrace.com/a-level-9618.html): Year 13 notes for topics 13–20, plus a four-week Paper 4 practical programme. Paper 1 topical packs for these topics appear beside the topic in the same way.
-- [Premium plans](https://csbygrace.com/premium.html): optional extras — video solutions, marked practice exams, live classes, an exam bootcamp and one-to-one tutoring. Prices are sent on WhatsApp or email, not listed on the site
+- [Premium plans](https://csbygrace.com/premium.html): video past-paper walkthroughs and study sessions, live or online. Mark schemes stay free in the reader. Prices are not listed on the site
 
 ## Contact
 

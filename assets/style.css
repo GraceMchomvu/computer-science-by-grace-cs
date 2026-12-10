@@ -539,7 +539,7 @@ html[data-theme="dark"]{
 .faq-item p{margin:0;padding:0 0 20px;color:var(--muted);max-width:70ch;line-height:1.55}
 .faq-item a{color:var(--link);font-weight:700}
 
-/* Paid mark-scheme request (no prices on the site) */
+/* Video walkthrough and study-session links (no prices on the site) */
 .card-foot{flex-wrap:wrap}
 .card-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
 .btn-paid{background:#fff;border-color:var(--indigo);color:var(--indigo)}
