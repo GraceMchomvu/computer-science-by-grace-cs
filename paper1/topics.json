@@ -32,6 +32,20 @@
       "questionCount": 73,
       "marks": 338,
       "years": "June 2022 to June 2026"
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "topicNumber": "2",
+      "page": "as-9618",
+      "section": "s-002",
+      "syllabus": ["2.1 Networks, topologies and cloud computing", "2.1 Network hardware and transmission", "2.1 Internet, IP addressing and bit streaming"],
+      "description": "Every Paper 1 Communication question from June 2022 to June 2026 (27 papers), grouped into networks and cloud, network hardware and transmission, and internet, IP addressing and bit streaming – 47 question sets, 228 marks, with matching mark schemes.",
+      "questionsDoc": "098f02521551",
+      "markSchemeDoc": "4a2a9318fff6",
+      "questionCount": 47,
+      "marks": 228,
+      "years": "June 2022 to June 2026"
     }
   ]
 }
