@@ -46,6 +46,20 @@
       "questionCount": 47,
       "marks": 228,
       "years": "June 2022 to June 2026"
+    },
+    {
+      "id": "processor-fundamentals",
+      "title": "Processor fundamentals",
+      "topicNumber": "4",
+      "page": "as-9618",
+      "section": "s-004",
+      "syllabus": ["4.1 Central Processing Unit (CPU) architecture", "4.2 Assembly language", "4.3 Bit manipulation"],
+      "description": "Every Processor fundamentals question from Paper 1, June 2022 to June 2026 (CPU architecture, assembly language, bit manipulation), grouped by subtopic with matching mark schemes — 66 question sets, 327 marks.",
+      "questionsDoc": "8294a24c64b8",
+      "markSchemeDoc": "efc982308628",
+      "questionCount": 66,
+      "marks": 327,
+      "years": "June 2022 to June 2026"
     }
   ]
 }
