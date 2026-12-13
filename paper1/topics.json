@@ -60,6 +60,20 @@
       "questionCount": 66,
       "marks": 327,
       "years": "June 2022 to June 2026"
+    },
+    {
+      "id": "system-software",
+      "title": "System software",
+      "topicNumber": "5",
+      "page": "as-9618",
+      "section": "s-005",
+      "syllabus": ["5.1 Operating Systems", "5.2 Language Translators"],
+      "description": "All 38 Cambridge AS Level Computer Science 9618 Paper 1 System Software questions from June 2022 to June 2026, grouped into Operating Systems and Language Translators, with matching mark schemes (202 marks in total).",
+      "questionsDoc": "c5960a27bcdd",
+      "markSchemeDoc": "1dfabbc0e03f",
+      "questionCount": 38,
+      "marks": 202,
+      "years": "June 2022 to June 2026"
     }
   ]
 }
