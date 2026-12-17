@@ -74,6 +74,20 @@
       "questionCount": 38,
       "marks": 202,
       "years": "June 2022 to June 2026"
+    },
+    {
+      "id": "security-privacy-integrity",
+      "title": "Security, privacy and data integrity",
+      "topicNumber": "6",
+      "page": "as-9618",
+      "section": "s-006",
+      "syllabus": ["6.1 Data Security", "6.2 Data Integrity"],
+      "description": "Every Paper 1 question on data security (threats, firewalls, encryption, digital signatures) and data integrity (validation, verification, parity and checksums), June 2022 to June 2026, with matching mark schemes (34 question sets, 156 marks in total).",
+      "questionsDoc": "e058a215e68b",
+      "markSchemeDoc": "8d86ed1777b8",
+      "questionCount": 34,
+      "marks": 156,
+      "years": "June 2022 to June 2026"
     }
   ]
 }
