@@ -90,7 +90,7 @@ function configCases() {
   const key = live.gcsDownloadKey("materials/Year13/Paper4_Week1_Evidence_Starter.docx");
   assert(key === "dl-Paper4_Week1_Evidence_Starter", "download key " + key);
   const meta = JSON.parse(readFileSync(join(root, "assets", "track-meta.json"), "utf8"));
-  assert(meta.downloads.some((d) => d.key === key), "track-meta download key");
+  assert(!Object.prototype.hasOwnProperty.call(meta, "downloads"), "track-meta must not list a downloads section");
   assert(meta.pastPaperIds.includes("7e287ecedc11"), "past paper id");
   assert(!src.includes(PASS), "namespace file clean");
   void sandbox;
@@ -100,13 +100,13 @@ function siteFiles() {
   const pages = ["index.html", "igcse-0478.html", "as-9618.html", "a-level-9618.html", "premium.html", "reader.html"];
   for (const page of pages) {
     const html = readFileSync(join(root, page), "utf8");
-    assert(html.includes('src="assets/stats-namespace.js"'), page + " missing namespace script");
-    assert(html.includes('src="assets/visits.js"'), page + " missing visits.js");
+    assert(html.includes('src="assets/stats-namespace.js?v=csbygrace"'), page + " missing namespace script");
+    assert(html.includes('src="assets/visits.js?v=csbygrace"'), page + " missing visits.js");
     assert(!html.includes("admin/stats"), page + " links to admin");
   }
   const missing = readFileSync(join(root, "404.html"), "utf8");
-  assert(missing.includes("/assets/stats-namespace.js"), "404 namespace");
-  assert(missing.includes("/assets/visits.js"), "404 visits");
+  assert(missing.includes("/assets/stats-namespace.js?v=csbygrace"), "404 namespace");
+  assert(missing.includes("/assets/visits.js?v=csbygrace"), "404 visits");
   const admin = readFileSync(join(root, "admin", "stats.html"), "utf8");
   assert(/noindex,\s*nofollow/.test(admin), "admin noindex");
   assert(!admin.includes("visits.js"), "admin page must not record its own visit");
@@ -309,7 +309,6 @@ async function main() {
         home: el.getAttribute("data-home"),
         igcse: el.getAttribute("data-igcse"),
         pv: el.getAttribute("data-pv-today"),
-        download: el.getAttribute("data-download"),
         ns: el.getAttribute("data-ns")
       };
     });
@@ -319,7 +318,11 @@ async function main() {
     assert(shown.home === String(home), "home UI " + shown.home);
     assert(Number(shown.igcse) >= 1, "igcse UI");
     assert(Number(shown.pv) >= 5, "page views today " + shown.pv);
-    assert(shown.download === String(dl), "download UI " + shown.download);
+    const dashText = await page.locator("#dash").innerText();
+    assert(!/\bDownloads\b/.test(dashText), "downloads section must be gone");
+    assert(await page.locator("#dlList, #dlSub").count() === 0, "download list markup removed");
+    assert(await page.locator("h2", { hasText: "Notes people opened" }).count() === 1, "notes section still present");
+    assert(await page.locator("h2", { hasText: "Past-paper practice" }).count() === 1, "past-paper section still present");
     await page.waitForFunction(() => document.documentElement.getAttribute("data-pastpaper") === "1" || Number(document.documentElement.getAttribute("data-pastpaper")) >= 1, null, { timeout: 150000 });
 
     await page.click("#modeViews");
