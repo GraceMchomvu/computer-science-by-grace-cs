@@ -22,7 +22,7 @@ For Year 12, AS topics 1–12: hardware, processor fundamentals, system software
 
 Page: https://csbygrace.com/a-level-9618.html
 
-For Year 13, A Level topics 13–20 (data representation, communication and internet technologies, hardware and virtual machines, system software, security, artificial intelligence, computational thinking and further programming), plus a four-week Paper 4 practical programme with notes, past-paper style exercises, Python evidence starter files and a full practice paper.
+For Year 13, A Level topics 13–20 (data representation, communication and internet technologies, hardware and virtual machines, system software, security, artificial intelligence, computational thinking and further programming), plus a four-week Paper 4 practical programme with slide notes, worked-notes booklets (pseudocode, Python and trace tables), past-paper style exercises, Python evidence starter files and a full practice paper.
 
 ## 9618 Paper 1 topical questions
 

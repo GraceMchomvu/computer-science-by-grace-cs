@@ -6331,6 +6331,106 @@
     1030,
     1030
    ]
+  },
+  "f4a11e0000a1": {
+   "title": "Paper 4 Week 1 Notes: files, exceptions and evidence",
+   "topic": "Paper 4 Week 1 worked notes: file handling, exception handling, records and how marks are awarded",
+   "type": "Notes",
+   "level": "a-level-9618",
+   "levelLabel": "A Level 9618",
+   "pages": [
+    "p4depth-w1-01.webp",
+    "p4depth-w1-02.webp",
+    "p4depth-w1-03.webp",
+    "p4depth-w1-04.webp"
+   ],
+   "widths": [
+    1400,
+    1400,
+    1400,
+    1400
+   ],
+   "heights": [
+    1980,
+    1980,
+    1980,
+    1980
+   ]
+  },
+  "f4a11e0000a2": {
+   "title": "Paper 4 Week 2 Notes: ADT operations and traces",
+   "topic": "Paper 4 Week 2 worked notes: stack, queue, linked list and binary tree with operation traces",
+   "type": "Notes",
+   "level": "a-level-9618",
+   "levelLabel": "A Level 9618",
+   "pages": [
+    "p4depth-w2-01.webp",
+    "p4depth-w2-02.webp",
+    "p4depth-w2-03.webp",
+    "p4depth-w2-04.webp",
+    "p4depth-w2-05.webp"
+   ],
+   "widths": [
+    1400,
+    1400,
+    1400,
+    1400,
+    1400
+   ],
+   "heights": [
+    1980,
+    1980,
+    1980,
+    1980,
+    1980
+   ]
+  },
+  "f4a11e0000a3": {
+   "title": "Paper 4 Week 3 Notes: sort, search and recursion traces",
+   "topic": "Paper 4 Week 3 worked notes: bubble sort, insertion sort, linear search, binary search and recursion with trace tables",
+   "type": "Notes",
+   "level": "a-level-9618",
+   "levelLabel": "A Level 9618",
+   "pages": [
+    "p4depth-w3-01.webp",
+    "p4depth-w3-02.webp",
+    "p4depth-w3-03.webp",
+    "p4depth-w3-04.webp"
+   ],
+   "widths": [
+    1400,
+    1400,
+    1400,
+    1400
+   ],
+   "heights": [
+    1980,
+    1980,
+    1980,
+    1980
+   ]
+  },
+  "f4a11e0000a4": {
+   "title": "Paper 4 Week 4 Notes: encapsulation, inheritance and polymorphism",
+   "topic": "Paper 4 Week 4 worked notes: classes, getters and setters, inheritance, polymorphism and evidence",
+   "type": "Notes",
+   "level": "a-level-9618",
+   "levelLabel": "A Level 9618",
+   "pages": [
+    "p4depth-w4-01.webp",
+    "p4depth-w4-02.webp",
+    "p4depth-w4-03.webp"
+   ],
+   "widths": [
+    1400,
+    1400,
+    1400
+   ],
+   "heights": [
+    1980,
+    1980,
+    1980
+   ]
   }
  }
 }
