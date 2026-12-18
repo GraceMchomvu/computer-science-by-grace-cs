@@ -105,13 +105,24 @@
     }).format(dt);
   }
 
+  function prettyDay(ymd) {
+    var bits = ymd.split("-");
+    var dt = new Date(Date.UTC(+bits[0], +bits[1] - 1, +bits[2], 9, 0, 0));
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: TZ,
+      weekday: "short",
+      day: "numeric",
+      month: "short"
+    }).format(dt);
+  }
+
   function monthName(mm) {
     return { "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr", "05": "May", "06": "Jun", "07": "Jul", "08": "Aug", "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec" }[mm] || mm;
   }
 
   function formatStamp(date) {
     var p = eatParts(date);
-    return String(parseInt(p.day, 10)) + " " + monthName(p.month) + " " + p.year + ", " + p.hour + ":" + p.minute + " " + (p.dayPeriod || "").toUpperCase() + " EAT";
+    return String(parseInt(p.day, 10)) + " " + monthName(p.month) + " " + p.year + ", " + p.hour + ":" + p.minute + "\u00a0" + (p.dayPeriod || "").toUpperCase() + "\u00a0EAT";
   }
 
   function last30(today) {
@@ -180,6 +191,10 @@
 
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function softBreak(s) {
+    return escapeHtml(s).replace(/([/_])/g, "$1<wbr>");
   }
 
   function setStatus(kind, text) {
@@ -345,9 +360,9 @@
     var pastSample = docs.filter(function (d) { return d.past && d.id === "7e287ecedc11"; })[0];
     if (pastSample && known(pastSample.key)) root.setAttribute("data-pastpaper", String(docVal(pastSample)));
 
-    $("todayHint").textContent = "Sessions · " + prettyDate(today);
+    $("todayHint").textContent = "Sessions · " + prettyDay(today);
     $("weekHint").textContent = "Sessions · " + prettyShort(mon) + " – " + prettyShort(sun);
-    $("pvTodayHint").textContent = "From this update · " + prettyDate(today);
+    $("pvTodayHint").textContent = "From this update · " + prettyDay(today);
     $("pvWeekHint").textContent = "From this update · " + prettyShort(mon) + " – " + prettyShort(sun);
 
     if (!cfg.readingLive) {
@@ -454,8 +469,8 @@
     rows.forEach(function (r) { if (r.n > max) max = r.n; });
     list.innerHTML = rows.map(function (r) {
       var w = max > 0 ? (r.n / max) * 100 : 0;
-      var detail = r.detail ? '<span class="detail">' + escapeHtml(r.detail) + "</span>" : "";
-      return '<li><div><span class="name">' + escapeHtml(r.name) + "</span>" + detail + '<div class="admin-bar"><span style="width:' + w + '%"></span></div></div><span class="count">' + fmt(r.n) + "</span></li>";
+      var detail = r.detail ? '<span class="detail">' + softBreak(r.detail) + "</span>" : "";
+      return '<li><div><span class="name">' + escapeHtml(r.name) + "</span>" + detail + '<div class="admin-bar"><span style="width:' + w + '%"></span></div></div><span class="admin-count">' + fmt(r.n) + "</span></li>";
     }).join("");
   }
 
