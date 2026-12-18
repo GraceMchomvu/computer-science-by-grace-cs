@@ -88,6 +88,20 @@
       "questionCount": 34,
       "marks": 156,
       "years": "June 2022 to June 2026"
+    },
+    {
+      "id": "ethics-and-ownership",
+      "title": "Ethics and ownership",
+      "topicNumber": "7",
+      "page": "as-9618",
+      "section": "s-007",
+      "syllabus": ["7.1 Ethics and Ownership"],
+      "description": "Topical past-paper questions and mark schemes on ethics, professional ethical bodies, artificial intelligence, software licences and copyright, from the 2024 to 2026 9618 Paper 1 exams.",
+      "questionsDoc": "532c0b42bb40",
+      "markSchemeDoc": "cd4d3a7decad",
+      "questionCount": 15,
+      "marks": 71,
+      "years": "2024 to 2026"
     }
   ]
 }
