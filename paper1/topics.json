@@ -102,6 +102,20 @@
       "questionCount": 15,
       "marks": 71,
       "years": "2024 to 2026"
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "topicNumber": "8",
+      "page": "as-9618",
+      "section": "s-008",
+      "syllabus": ["8.1 Database Concepts", "8.2 Database Management Systems", "8.3 DDL and DML"],
+      "description": "AS Level 9618 Paper 1 Topic 8 Databases topical past-paper questions and mark schemes, 2024 to 2026, grouped by subtopic.",
+      "questionsDoc": "8dd71840c272",
+      "markSchemeDoc": "320372afe985",
+      "questionCount": 37,
+      "marks": 220,
+      "years": "2024 to 2026"
     }
   ]
 }
