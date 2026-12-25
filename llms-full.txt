@@ -4,25 +4,25 @@ Computer Science By Grace.CS publishes free revision materials for two Cambridge
 
 ## What is free
 
-Notes, slides, homework, worksheets, revision packs, topic-wise past-paper question packs and Paper 4 practice are read in an on-site reader (watermarked page images, no download button). Mark schemes we have open in the on-site reader and cannot be downloaded. Word starter files for Paper 4 remain downloadable. Everything is organised by official syllabus topic, with search and filters on each level page.
+Notes, slides, homework, worksheets, revision packs, original practice mock papers, topic-wise past-paper question packs and Paper 4 practice are read in an on-site reader (watermarked page images, no download button). Mark schemes we have open in the on-site reader and cannot be downloaded. Word starter files for Paper 4 remain downloadable. Everything is organised by official syllabus topic, with search and filters on each level page. Each level page also has a Practice Mock Papers section.
 
 ## IGCSE Computer Science 0478
 
 Page: https://csbygrace.com/igcse-0478.html
 
-For Year 10 and Year 11. Covers data representation, data transmission, hardware, automated and emerging technologies, algorithm design and problem-solving, programming and Boolean logic, plus end-of-term revision, tests and mark schemes.
+For Year 10 and Year 11. Covers data representation, data transmission, hardware, automated and emerging technologies, algorithm design and problem-solving, programming and Boolean logic, plus end-of-term revision, tests and mark schemes. Original Paper 1 Computer Systems and Paper 2 Algorithms, Programming and Logic practice mock papers, with free mark schemes, open in the on-site reader.
 
 ## AS Level Computer Science 9618
 
 Page: https://csbygrace.com/as-9618.html
 
-For Year 12, AS topics 1–12: hardware, processor fundamentals, system software, security, ethics, databases, algorithms, data types, programming and software development, with worksheets, quizzes and mark schemes.
+For Year 12, AS topics 1–12: hardware, processor fundamentals, system software, security, ethics, databases, algorithms, data types, programming and software development, with worksheets, quizzes and mark schemes. Original Paper 1 Theory Fundamentals and Paper 2 Fundamental Problem-solving and Programming Skills practice mock papers, with free mark schemes, open in the on-site reader.
 
 ## A Level Computer Science 9618
 
 Page: https://csbygrace.com/a-level-9618.html
 
-For Year 13, A Level topics 13–20 (data representation, communication and internet technologies, hardware and virtual machines, system software, security, artificial intelligence, computational thinking and further programming), plus a four-week Paper 4 practical programme with notes, past-paper style exercises, Python evidence starter files and a full practice paper.
+For Year 13, A Level topics 13–20 (data representation, communication and internet technologies, hardware and virtual machines, system software, security, artificial intelligence, computational thinking and further programming), plus a four-week Paper 4 practical programme with notes, past-paper style exercises, Python evidence starter files and a full practice paper. Original Paper 3 Advanced Theory and Paper 4 Practical practice mock papers, with free mark schemes, open in the on-site reader.
 
 ## 9618 Paper 1 topical questions
 
