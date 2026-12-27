@@ -29,6 +29,8 @@
   var zoomLabel = document.getElementById('zoom-label');
   var toolsEl = document.querySelector('.reader-tools');
   var noteEl = document.querySelector('.reader-note');
+  var shareEl = document.getElementById('reader-share');
+  var shareWrap = document.getElementById('reader-share-wrap');
 
   function setMeta(sel, attr, value) {
     var el = document.querySelector(sel);
@@ -41,6 +43,8 @@
     if (pagesEl) pagesEl.hidden = true;
     if (toolsEl) toolsEl.hidden = true;
     if (noteEl) noteEl.hidden = true;
+    if (shareEl) shareEl.hidden = true;
+    if (shareWrap) shareWrap.hidden = true;
     if (errorEl) errorEl.hidden = false;
     document.title = 'Notes not found – Computer Science By Grace.CS';
     setMeta('meta[name="robots"]', 'content', 'noindex');
@@ -126,6 +130,12 @@
       setMeta('meta[name="twitter:title"]', 'content', document.title);
       setMeta('meta[name="twitter:description"]', 'content', desc);
       if (countEl) countEl.textContent = 'Page 1 of ' + n;
+      if (shareEl) {
+        var shareText = title + ' — free to read at Computer Science By Grace.CS: ' + canonical;
+        shareEl.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+        shareEl.hidden = false;
+        if (shareWrap) shareWrap.hidden = false;
+      }
 
       var sheets = [];
       doc.pages.forEach(function (file, i) {

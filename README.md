@@ -78,7 +78,7 @@ Packs are not a separate page and they are not downloads. `paper1/topics.json` p
 
 Practice mock papers sit in the **Practice Mock Papers** section at the top of `igcse-0478.html`, `as-9618.html` or `a-level-9618.html`. Convert the paper and its mark scheme with `scripts/add-reader-pdf.py`, then add a card that links only to `reader.html?doc=…`. Do not commit the PDFs, and do not add a download button.
 
-The home page includes a short FAQ (free access, syllabuses, past papers, Premium help, and contact). Structured data describes Computer Science By Grace.CS as an EducationalOrganization, marks each level page as a Course, and publishes the same FAQ as FAQPage schema. An IndexNow key file is published at the site root so search engines can be notified of updates.
+The home page spotlights the six free practice mock papers and links each level to its Practice Mock Papers section. The home page, each level page and the reader also have a Share on WhatsApp button that opens the visitor’s own WhatsApp chat picker with the page link. The home page includes a short FAQ (free access, syllabuses, past papers, Premium help, and contact). Structured data describes Computer Science By Grace.CS as an EducationalOrganization, marks each level page as a Course, and publishes the same FAQ as FAQPage schema. An IndexNow key file is published at the site root so search engines can be notified of updates.
 
 ## Animations
 
