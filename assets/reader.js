@@ -85,6 +85,36 @@
   if (zin) zin.addEventListener('click', function () { zoom = Math.min(1.75, Math.round((zoom + 0.15) * 100) / 100); applyZoom(); });
   if (zout) zout.addEventListener('click', function () { zoom = Math.max(0.7, Math.round((zoom - 0.15) * 100) / 100); applyZoom(); });
 
+  var siteHeader = document.querySelector('.site-header');
+  var lastScrollY = window.scrollY || 0;
+  var headerH = 72;
+  function syncReaderHeaderOffset() {
+    var hidden = document.body.classList.contains('reader-nav-hidden');
+    if (siteHeader && !hidden) {
+      var measured = Math.round(siteHeader.getBoundingClientRect().height);
+      if (measured > 0) headerH = measured;
+    }
+    document.documentElement.style.setProperty('--reader-header-h', (hidden ? 0 : headerH) + 'px');
+  }
+  function setReaderNavHidden(hidden) {
+    document.body.classList.toggle('reader-nav-hidden', hidden);
+    syncReaderHeaderOffset();
+  }
+  function onReaderScroll() {
+    var y = window.scrollY || 0;
+    if (y < 12) setReaderNavHidden(false);
+    else if (y > lastScrollY + 6) setReaderNavHidden(true);
+    else if (y < lastScrollY - 6) setReaderNavHidden(false);
+    lastScrollY = y;
+  }
+  syncReaderHeaderOffset();
+  window.addEventListener('resize', syncReaderHeaderOffset);
+  window.addEventListener('scroll', onReaderScroll, { passive: true });
+  window.addEventListener('load', syncReaderHeaderOffset);
+  if (siteHeader) {
+    siteHeader.addEventListener('focusin', function () { setReaderNavHidden(false); });
+  }
+
   function paintCanvas(canvas, src, w, h) {
     var img = new Image();
     img.onload = function () {
@@ -115,8 +145,15 @@
       var desc = type + ' for ' + (doc.topic || 'Computer Science') + ' — read online at Computer Science By Grace.CS.';
 
       document.title = title + ' – Computer Science By Grace.CS';
-      if (titleEl) titleEl.textContent = title;
-      if (kickerEl) kickerEl.textContent = [level, type, doc.topic].filter(Boolean).join(' · ');
+      if (titleEl) {
+        titleEl.textContent = title;
+        titleEl.setAttribute('title', title);
+      }
+      if (kickerEl) {
+        var kicker = [level, type, doc.topic].filter(Boolean).join(' · ');
+        kickerEl.textContent = kicker;
+        kickerEl.setAttribute('title', kicker);
+      }
       if (backEl) {
         backEl.href = back;
         backEl.textContent = '← Back to ' + (level || 'materials');
