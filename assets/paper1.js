@@ -65,7 +65,11 @@
         }
         var html = card(topic);
         if (!html) return;
-        list.insertAdjacentHTML("afterbegin", html);
+        if ((topic.section || "") === "s-002" && list.querySelector(".card")) {
+          list.insertAdjacentHTML("beforeend", html);
+        } else {
+          list.insertAdjacentHTML("afterbegin", html);
+        }
       });
       document.dispatchEvent(new CustomEvent("cs:packs"));
     })
