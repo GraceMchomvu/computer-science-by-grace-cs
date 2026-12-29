@@ -21,6 +21,8 @@ Free revision materials for **Cambridge IGCSE Computer Science 0478** and **Camb
 
 Plain HTML, CSS and JavaScript with no build step, so it runs straight from GitHub Pages (`.nojekyll` is included).
 
+Public pages include the Cloudflare Web Analytics beacon just before `</body>`. New public `.html` pages should include the same snippet. Admin pages under `admin/` do not. The existing `assets/visits.js` counters stay in place.
+
 Notes, slides, homework and original worksheets open in the on-site reader (`Read online`). They are shown as watermarked page images, without a download or print button. Original practice mock papers and their mark schemes open in that same reader from the Practice Mock Papers section on each level page. 9618 Paper 1 topical packs open in that same reader, beside the topic on the AS or A Level page. Other past-paper practice and Paper 4 starter files remain downloadable where the page still offers a download.
 
 Premium on `premium.html` is video past-paper walkthroughs and study sessions, live or online. Mark schemes are free in the reader. Prices are not listed. Students ask on WhatsApp or by email.
