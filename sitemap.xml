@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://csbygrace.com/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://csbygrace.com/igcse-0478.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://csbygrace.com/igcse-0478.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://csbygrace.com/as-9618.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://csbygrace.com/a-level-9618.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://csbygrace.com/a-level-9618.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://csbygrace.com/premium.html</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://csbygrace.com/llms.txt</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=74153d7eb18a</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -34,8 +34,6 @@
   <url><loc>https://csbygrace.com/reader.html?doc=36d1a1230578</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=3a384da45c1c</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=3b1e7921ac56</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://csbygrace.com/reader.html?doc=3bcf24afe9a0</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://csbygrace.com/reader.html?doc=3eb306ad9b8a</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=44010bdaa7a1</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=467404a75ea8</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=474161a42fa5</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -47,7 +45,6 @@
   <url><loc>https://csbygrace.com/reader.html?doc=6b759b4be423</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=702cf2826920</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=74b14ceb99b9</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://csbygrace.com/reader.html?doc=75cc4697b114</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=78bd17145f5d</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=7918ccbf6613</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=7aef6d261aae</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -60,7 +57,6 @@
   <url><loc>https://csbygrace.com/reader.html?doc=9b24bd7020b1</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=9dd3ab462148</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=a1c6884105b9</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://csbygrace.com/reader.html?doc=a22c554ca17c</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=a3b15e663a7f</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=a5dd11698e1c</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=a6c108e1e189</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -70,7 +66,6 @@
   <url><loc>https://csbygrace.com/reader.html?doc=c422b80532e5</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=c628f9cdab5b</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=cbd38fd5fe57</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://csbygrace.com/reader.html?doc=cdc925d37ba5</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=cea5c024f19a</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=d25fa657a027</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=d3536f70c60f</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -90,7 +85,6 @@
   <url><loc>https://csbygrace.com/reader.html?doc=f2a7d5779c39</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=f6d9f26b50af</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=f7b82d40fbd4</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://csbygrace.com/reader.html?doc=fa3029ec403c</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=fa7996d27b7e</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=cb5262da1987</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=b544f2ae22d3</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -104,4 +98,6 @@
   <url><loc>https://csbygrace.com/reader.html?doc=8136706804e6</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=f6424ed0737d</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://csbygrace.com/reader.html?doc=addc8397be4f</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://csbygrace.com/reader.html?doc=c98dabab946f</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://csbygrace.com/reader.html?doc=4c87dad8df1b</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>

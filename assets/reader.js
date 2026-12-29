@@ -7,7 +7,13 @@
   var ORIGIN = 'https://csbygrace.com';
 
   /* Old bookmarks for notes that were later merged into a fuller document. */
-  var DOC_ALIASES = { dfe75ce5d568: 'f7b82d40fbd4' };
+  var DOC_ALIASES = {
+    dfe75ce5d568: 'f7b82d40fbd4',
+    '75cc4697b114': 'c98dabab946f',
+    fa3029ec403c: 'c98dabab946f',
+    a22c554ca17c: '4c87dad8df1b',
+    '3bcf24afe9a0': '4c87dad8df1b'
+  };
 
   var params = new URLSearchParams(location.search);
   var docId = (params.get('doc') || '').replace(/[^a-f0-9]/gi, '').slice(0, 12);
