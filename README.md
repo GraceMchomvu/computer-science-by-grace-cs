@@ -70,7 +70,7 @@ Packs are not a separate page and they are not downloads. `paper1/topics.json` p
 }
 ```
 
-3. Commit `assets/reader/catalog.json`, the new files in `assets/reader/p/`, and `paper1/topics.json`, then push. The two buttons, “Topical past paper questions” and “Mark scheme”, appear at the top of that topic. Do not put a PDF path, a price, a school name, or a surname in the entry.
+3. Commit `assets/reader/catalog.json`, the new files in `assets/reader/p/`, and `paper1/topics.json`, then push. The pack card uses the same layout as the other worksheet cards: Read online, Mark scheme, then WhatsApp, Email, and Video walkthrough & study sessions. Do not put a PDF path, a price, a school name, or a surname in the entry.
 
 `paper1.html` only redirects to Topic 3 on the AS page, so an old link still lands somewhere useful.
 

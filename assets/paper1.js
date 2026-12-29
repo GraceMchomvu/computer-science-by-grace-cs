@@ -34,16 +34,26 @@
       (topic.syllabus || []).join(" "),
       topic.years
     ].join(" ").toLowerCase();
+    var levelLabel = topic.page === "a-level-9618" ? "A Level 9618" : "AS Level 9618";
+    var ask = levelLabel + " Topic " + (topic.topicNumber || "") + " " + (topic.title || "");
+    var wa = "https://wa.me/255760367002?text=" + encodeURIComponent("Hello Grace.CS, I would like to ask about video walkthroughs or study sessions for " + ask + ".");
+    var mail = "mailto:grace.josh.cs@gmail.com?subject=" + encodeURIComponent("Video walkthrough or study session: " + ask)
+      + "&body=" + encodeURIComponent("Hello Grace.CS,\n\nI would like to ask about video walkthroughs or study sessions for " + ask + ".\n\nThank you.");
     var actions = "";
     if (questions) {
-      actions += '<a class="btn btn-sm btn-view" href="reader.html?doc=' + questions + '">Topical past paper questions<span class="sr-only">: ' + esc(topic.title) + "</span></a>";
+      actions += '<a class="btn btn-sm btn-view" href="reader.html?doc=' + questions + '">Read online<span class="sr-only">: ' + esc(topic.title) + "</span></a>";
     }
     if (scheme) {
       actions += '<a class="btn btn-sm btn-ms" href="reader.html?doc=' + scheme + '">Mark scheme<span class="sr-only">: ' + esc(topic.title) + "</span></a>";
     }
+    actions += '<a class="btn btn-sm btn-paid" href="' + wa + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
+    actions += '<a class="btn btn-sm btn-paid" href="' + mail + '">Email</a>';
+    actions += '<a class="btn btn-sm btn-paid" href="premium.html">Video walkthrough &amp; study sessions</a>';
+    var badges = '<span class="badge b-worksheet">Worksheet</span><span class="badge b-pastpaper">Past-paper practice</span>';
+    if (scheme) badges += '<span class="badge b-ms">Mark scheme</span>';
     return ''
-      + '<li class="card paper1-pack" id="pack-' + esc(topic.id || questions) + '" data-types="pastpaper" data-search="' + esc(search) + '">'
-      + '<div class="card-top"><span class="badge b-pastpaper">Past-paper practice</span><span class="badge b-ms">Free mark scheme</span></div>'
+      + '<li class="card paper1-pack" id="pack-' + esc(topic.id || questions) + '" data-types="worksheet pastpaper" data-search="' + esc(search) + '">'
+      + '<div class="card-top">' + badges + "</div>"
       + "<h3>" + esc(topic.title) + "</h3>"
       + '<p class="meta">' + esc(bits.join(" · ")) + "</p>"
       + '<div class="card-foot"><span class="size">' + esc(topic.questionCount || "") + " questions · " + esc(topic.marks || "") + " marks</span>"
