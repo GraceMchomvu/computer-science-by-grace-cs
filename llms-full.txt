@@ -10,7 +10,7 @@ Notes, slides, homework, worksheets, revision packs, original practice mock pape
 
 Page: https://csbygrace.com/igcse-0478.html
 
-For Year 10 and Year 11. Covers data representation, data transmission, hardware, automated and emerging technologies, algorithm design and problem-solving, programming and Boolean logic, plus end-of-term revision, tests and mark schemes. Original Paper 1 Computer Systems and Paper 2 Algorithms, Programming and Logic practice mock papers, with free mark schemes, open in the on-site reader.
+For Year 10 and Year 11. Covers data representation, data transmission, hardware, automated and emerging technologies, algorithm design and problem-solving, programming, databases and Boolean logic, plus end-of-term revision, tests and mark schemes. Original Paper 1 Computer Systems and Paper 2 Algorithms, Programming and Logic practice mock papers, with free mark schemes, open in the on-site reader.
 
 ## AS Level Computer Science 9618
 
