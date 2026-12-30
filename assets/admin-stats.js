@@ -39,7 +39,6 @@
   var hideTests = true;
   var chartMode = "sessions";
   var docs = [];
-  var downloads = [];
   var aliases = {};
   var useJsonp = false;
   var loading = false;
@@ -341,7 +340,6 @@
     root.setAttribute("data-igcse", String(val("page-igcse-0478")));
     root.setAttribute("data-hide", hideTests ? "1" : "0");
     root.setAttribute("data-ns", NS);
-    if (downloads[0]) root.setAttribute("data-download", String(val(downloads[0].key)));
     var pastSample = docs.filter(function (d) { return d.past && d.id === "7e287ecedc11"; })[0];
     if (pastSample && known(pastSample.key)) root.setAttribute("data-pastpaper", String(docVal(pastSample)));
 
@@ -359,14 +357,12 @@
     }
 
     var summaryKeys = ["visits", "uniques", "pageviews", "day-" + today, "pvd-" + today, "page-home", "page-igcse-0478", "page-as-9618", "page-a-level-9618", "page-premium", "page-reader", "page-404"];
-    downloads.forEach(function (d) { summaryKeys.push(d.key); });
     if (summaryKeys.every(known)) root.setAttribute("data-summary", "1");
 
     renderChart(days, today);
     renderPages();
     renderPast();
     renderDocs();
-    renderDownloads();
   }
 
   function seriesPrefix() {
@@ -516,29 +512,11 @@
     renderGroup($("docList"), $("docsSub"), docs.filter(function (d) { return !d.past; }), "notes and worksheets");
   }
 
-  function renderDownloads() {
-    if (!metaReady) {
-      $("dlSub").textContent = "Loading download list…";
-      return;
-    }
-    var rows = downloads.map(function (d) { return { name: d.name, detail: d.file, n: val(d.key), known: known(d.key) }; });
-    var total = 0;
-    rows.forEach(function (r) { total += r.n; });
-    var ready = rows.every(function (r) { return r.known; });
-    $("dlSub").textContent = ready
-      ? fmt(total) + (total === 1 ? " download" : " downloads") + " across " + rows.length + " starter files."
-      : "Checking " + rows.length + " starter files…";
-    document.documentElement.setAttribute("data-downloads", String(total));
-    if (ready) document.documentElement.setAttribute("data-downloads-ready", "1");
-    renderBars($("dlList"), rows.map(function (r) { return { name: r.name, detail: r.detail, n: r.n }; }), "No starter files are listed.");
-  }
-
   function keysPriority() {
     var today = todayYMD();
     var days = last30(today);
     var keys = ["visits", "uniques", "pageviews", "day-" + today, "pvd-" + today];
     PAGES.forEach(function (p) { keys.push(p.key); });
-    downloads.forEach(function (d) { keys.push(d.key); });
     for (var i = days.length - 1; i >= 0; i--) {
       keys.push("day-" + days[i]);
       keys.push("pvd-" + days[i]);
@@ -676,7 +654,7 @@
     var catUrl = "../assets/reader/catalog.json";
     var metaUrl = "../assets/track-meta.json";
     var cat = { docs: {} };
-    var meta = { pastPaperIds: [], downloads: [], docAliases: {} };
+    var meta = { pastPaperIds: [], docAliases: {} };
     try {
       var responses = await Promise.all([
         fetch(catUrl, { cache: "no-cache" }),
@@ -706,9 +684,6 @@
     });
     docs.sort(function (a, b) {
       return (a.level + " " + a.title).localeCompare(b.level + " " + b.title);
-    });
-    downloads = (meta.downloads || []).map(function (d) {
-      return { key: d.key, name: d.name || d.key, file: d.file || "" };
     });
     metaReady = true;
   }
