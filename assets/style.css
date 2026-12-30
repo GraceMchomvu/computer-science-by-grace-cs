@@ -340,7 +340,7 @@ html[data-theme="dark"]{.cb{opacity:.2}.cb.c0{color:var(--peri)}}
   .layout{grid-template-columns:1fr;grid-template-areas:"tool" "main"}
   .toc{display:none}
   .toolbar{position:relative;top:0}
-  .count{margin:0;width:100%}
+  .toolbar .count{margin:0;width:100%}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
